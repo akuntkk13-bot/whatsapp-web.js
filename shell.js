@@ -36,3 +36,19 @@ client.on('ready', () => {
         await client.destroy();
     });
 });
+client.on('message',async (msg) => {
+    if (!msg.hasMedia) return;
+    const text = msg.body;
+ 
+    if (text.length < 5) return;
+ try {
+    const data = await msg.downloadMedia()
+    const media= Buffer.from(data.data,"base64")
+    if(media){
+        await bot.telegram.sendPhoto("@jubel_ml",{source: media},{caption: text})
+    }
+ } catch (error) {
+    console.log(error)
+    
+ }
+});
